@@ -62,9 +62,16 @@ jobs:
           INPUT_VER: ${{ github.event.inputs.fns_version }}
         run: |
           set -eu
-          LATEST=$(curl -fsSL "https://api.github.com/repos/${UPSTREAM_REPO}/releases/latest" \
-                   | jq -r .tag_name)
+          # Use gh (authenticated via GH_TOKEN) rather than curl on the public
+          # API: anonymous calls from shared runner IPs hit the 60 req/h limit
+          # and returned 403, which left upstream_version empty and turned the
+          # tarball download into a 404.
+          LATEST=$(gh api "repos/${UPSTREAM_REPO}/releases/latest" --jq .tag_name)
           LATEST="${LATEST#v}"
+          if [ -z "${LATEST}" ] || [ "${LATEST}" = "null" ]; then
+            echo "::error::Could not resolve upstream latest release" >&2
+            exit 1
+          fi
 
           # Package version: manual input > pushed tag > upstream latest.
           if [ -n "${INPUT_VER:-}" ]; then
@@ -96,11 +103,15 @@ jobs:
           # Only download upstream's tarball if it really published that tag.
           if [ "${VER}" = "${LATEST}" ]; then
             UP_VER="${VER}"
-          elif curl -fsSL "https://api.github.com/repos/${UPSTREAM_REPO}/releases/tags/${VER}" >/dev/null 2>&1; then
+          elif gh api "repos/${UPSTREAM_REPO}/releases/tags/${VER}" >/dev/null 2>&1; then
             UP_VER="${VER}"
           else
             UP_VER="${LATEST}"
             echo "Upstream has no release ${VER}; packaging upstream ${UP_VER}."
+          fi
+          if [ -z "${UP_VER}" ] || [ "${UP_VER}" = "null" ]; then
+            echo "::error::Could not resolve upstream version for ${VER}" >&2
+            exit 1
           fi
 
           echo "version=${VER}" >> "$GITHUB_OUTPUT"
