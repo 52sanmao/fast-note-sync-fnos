@@ -118,7 +118,7 @@ sudo rm -rf /vol1/@appdata/fastnotesync
 ```bash
 # 1. 下载上游二进制到 app/（版本号按需替换）
 curl -L -o fns.tar.gz \
-  https://github.com/haierkeys/fast-note-sync-service/releases/download/3.6.1/fast-note-sync-service-3.6.1-linux-amd64.tar.gz
+  https://github.com/haierkeys/fast-note-sync-service/releases/download/3.7.0/fast-note-sync-service-3.7.0-linux-amd64.tar.gz
 tar -xzf fns.tar.gz -C app/ --strip-components=1 ./fast-note-sync-service
 
 # 2. （arm 构建）将 manifest 的 platform 改为 arm，并下载 linux-arm64 包
@@ -143,7 +143,7 @@ fnpack build --directory .
 发布新版本只需打 tag：
 
 ```bash
-git tag v3.6.7 && git push origin v3.6.7
+git tag v3.7.0 && git push origin v3.7.0
 ```
 
 > 版本号必须为三段式 `x.y.z`。工作流解析出版本号后按 `^[0-9]+\.[0-9]+\.[0-9]+$` 校验，四段式或带后缀将直接构建失败。

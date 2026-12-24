@@ -1,5 +1,5 @@
 appname="fastnotesync"
-version="3.6.7"
+version="3.7.0"
 display_name="Fast Note Sync"
 desc="轻量自托管的高性能 Obsidian 笔记实时同步服务，支持多设备终端毫秒级同步与离线合并、历史版本与多存储备份，并提供 REST API 与 MCP 接口接入 AI 工作流。欢迎移步 GitHub 提 issue。"
 maintainer="52sanmao"
@@ -15,4 +15,4 @@ disable_authorization_path=true
 os_min_version="1.1.3100"
 desktop_uidir="ui"
 desktop_applaunchname="fastnotesync.main"
-changelog="更新应用介绍；应用设置里可改服务端口，保存后自动同步桌面入口并重启服务。"
+changelog="同步上游至 3.7.0：Web 面板支持 Excalidraw 绘图只读预览与附件在线预览（PDF、HTML、文本与代码），支持关闭本地密码登录改用 OIDC；MCP 笔记与附件列表支持分页；修复已删除笔记被旧设备重新复活、同步回执缺失导致上传卡死、大库首次同步卡住、弱网大附件中断、重命名后大小显示为 0 等问题，并加固上传鉴权与登录限流。"
